@@ -34,7 +34,7 @@ Quaternion quat;     // [w, x, y, z] - MPU6050 outputs Quaternions
 [...]
 input.mpu.dmpGetQuaternion(&quat, input.fifoBuffer); 
 ```
-We then turn the quaternion into a gravity vector, and finally into [Yaw, Pitch, Roll](https://en.wikipedia.org/wiki/Aircraft_principal_axes). We only care about the Pitch, because we only need to check if the robot is leaning forward/backwards.
+We then turn the quaternion into a gravity vector, and finally into [Yaw, Pitch, Roll](https://en.wikipedia.org/wiki/Aircraft_principal_axes). We only care about the Pitch (_ypr[1]_), because we only need to check if the robot is leaning forward/backwards.
 ```
             // Turn it into gravity vector
             input.mpu.dmpGetGravity(&gravity, &quat); 
@@ -49,4 +49,5 @@ Another important aspect of the program is the way MPU6050 provides data in vari
 
 This is how the program runs:
 ```
- ... --> Interrupt [data ready] --> Read data --> Compute PID -> Respond by running motors -> ... (repeat) 
+ ... -> Interrupt [data ready] -> Read data -> Compute PID -> Respond by running motors -> ... (repeat) 
+```
