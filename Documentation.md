@@ -44,3 +44,5 @@ We then turn the quaternion into a gravity vector, and finally into [Yaw, Pitch,
             // We use the Pitch to check for forward/backward movement
             inputVal = input.ypr[1] * 180/M_PI + 180;
 ```
+
+Another important aspect of the program is the way MPU6050 provides data in variable-sized packets. Once the DMP is ready to provide data, it sends an interrupt via _interrupt pin 0_ (digital pin 2 on Arduino UNO). Data is stored in a FIFO buffer and processed sequentially.
