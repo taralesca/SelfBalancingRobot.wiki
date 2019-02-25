@@ -19,5 +19,18 @@ The PID values are different for each robot. I have set mine following these ste
 3. Start increasing D until the robot stops oscillating.
 4. Increase I until the robot responds well to pushing/pulling.
 
+## Code overview
 
+The balance point is supposed to be 180° if your MPU6050 is parallel to the ground. However, this angle may vary between 175° and 185°, especially if the bot isn't placed on a completely flat surface.
+To set this value, disconnect the motors and hold your robot perpendicular to the ground after uncommenting the following line. The balance point is the first value.
+```
+//~ Serial.print(inputVal); Serial.print(" =>"); Serial.println(responseVal);
+```
 
+MPU6050 outputs data as quaternions. [Quaternions](https://en.wikipedia.org/wiki/Quaternion) are an algebraic number system (similar to complex numbers) and are used to describe 3D 3-axis rotations. The main advantage of using quaternions, in general, is avoiding [Gimbal Lock](https://en.wikipedia.org/wiki/Gimbal_lock) (this does not apply to our application, since we only care about one axis).
+
+```
+Quaternion quat;     // [w, x, y, z] - MPU6050 outputs Quaternions
+[...]
+input.mpu.dmpGetQuaternion(&quat, input.fifoBuffer); 
+```
