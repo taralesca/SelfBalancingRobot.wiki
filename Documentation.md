@@ -66,4 +66,4 @@ There is also a special state, implemented as a safety measure, which stops both
 
 ## Connection Guide
 
-![](https://imgur.com/a/RrzZYTq)
+![](https://i.imgur.com/FdZA4Da.png)
