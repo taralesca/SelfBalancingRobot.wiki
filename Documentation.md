@@ -63,3 +63,7 @@ The logic board distinguishes between two states:
 >* Backwards => Start the motors backwards.
 
 There is also a special state, implemented as a safety measure, which stops both wheels when the robot has fallen. 
+
+## Connection Guide
+
+![](https://imgur.com/a/RrzZYTq)
