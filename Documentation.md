@@ -27,7 +27,7 @@ To set this value, disconnect the motors and hold your robot perpendicular to th
 //~ Serial.print(inputVal); Serial.print(" =>"); Serial.println(responseVal);
 ```
 
-MPU6050's DMP(Digital Motion Processor) outputs data as quaternions. [Quaternions](https://en.wikipedia.org/wiki/Quaternion) are an algebraic number system (similar to complex numbers) and are used to describe 3D 3-axis rotations. The main advantage of using quaternions, in general, is avoiding [Gimbal Lock](https://en.wikipedia.org/wiki/Gimbal_lock) (this does not apply to our application, since we only care about one axis).
+MPU6050's DMP(Digital Motion Processor) outputs data as quaternions. [Quaternions](https://en.wikipedia.org/wiki/Quaternion) are an algebraic number system (similar to complex numbers) and are used to describe 3D 3-axis rotations. The main advantage of using quaternions, in general, is avoiding [Gimbal Lock](https://en.wikipedia.org/wiki/Gimbal_lock) (this does not apply to our program, however, since we only care about one axis).
 
 ```
 Quaternion quat;     // [w, x, y, z] - MPU6050 outputs Quaternions
@@ -36,18 +36,25 @@ input.mpu.dmpGetQuaternion(&quat, input.fifoBuffer);
 ```
 We then turn the quaternion into a gravity vector, and finally into [Yaw, Pitch, Roll](https://en.wikipedia.org/wiki/Aircraft_principal_axes). We only care about the Pitch (_ypr[1]_), because we only need to check if the robot is leaning forward/backwards.
 ```
-            // Turn it into gravity vector
-            input.mpu.dmpGetGravity(&gravity, &quat); 
-            // Turn gravity into Yaw, Pitch, Roll
-            input.mpu.dmpGetYawPitchRoll(input.ypr, &quat, &gravity); 
+// Turn it into gravity vector
+input.mpu.dmpGetGravity(&gravity, &quat); 
+// Turn gravity into Yaw, Pitch, Roll
+input.mpu.dmpGetYawPitchRoll(input.ypr, &quat, &gravity); 
 
-            // We use the Pitch to check for forward/backward movement
-            inputVal = input.ypr[1] * 180/M_PI + 180;
+// We use the Pitch to check for forward/backward movement
+inputVal = input.ypr[1] * 180/M_PI + 180;
 ```
 
-Another important aspect of the program is the way MPU6050 provides data in variable-sized packets. Once the DMP is ready to provide data, it sends an interrupt via _interrupt pin 0_ (digital pin 2 on Arduino UNO). Data is stored in a FIFO buffer and processed sequentially.
+Another important aspect of the program is the way MPU6050 provides data in variable-sized packets. Once the DMP is ready to provide data, it sends an interrupt via _interrupt pin 0_ (digital pin 2 on Arduino UNO). Data is stored in a FIFO buffer and processed sequentially afterwards.
 
 This is how the program runs:
 ```
  ... -> Interrupt [data ready] -> Read data -> Compute PID -> Respond by running motors -> ... (repeat) 
 ```
+
+## The Algorithm
+
+The logic board distinguishes between two states:
+1. The robot is perfectly balanced => Stop both motors
+2. The robot is falling: * Forward => Start the motors in forward direction.
+                         * Backwards => Start the motors backwards.
