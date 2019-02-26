@@ -45,6 +45,8 @@ input.mpu.dmpGetYawPitchRoll(input.ypr, &quat, &gravity);
 inputVal = input.ypr[1] * 180/M_PI + 180;
 ```
 
+The **init** function from Input class sets up the DMP of MPU6050. If the robot hits the PID output limits often, then P, I, and D values must be adjusted. **Changing the limits will not make any difference.**
+
 Another important aspect of the program is the way MPU6050 provides data in variable-sized packets. Once the DMP is ready to provide data, it sends an interrupt via _interrupt pin 0_ (digital pin 2 on Arduino UNO). Data is stored in a FIFO buffer and processed sequentially afterwards.
 
 This is how the program runs:
