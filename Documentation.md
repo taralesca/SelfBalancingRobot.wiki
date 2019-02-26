@@ -56,5 +56,6 @@ This is how the program runs:
 
 The logic board distinguishes between two states:
 1. The robot is perfectly balanced => Stop both motors
-2. The robot is falling: * Forward => Start the motors in forward direction.
-                         * Backwards => Start the motors backwards.
+2. The robot is falling: 
+>* Forward => Start the motors in forward direction.
+>* Backwards => Start the motors backwards.
