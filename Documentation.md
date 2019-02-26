@@ -1,7 +1,7 @@
-The self-balancing robot relies on processing and redirecting information from MPU6050 to the L298N motor driver, allowing the unit to hold balance on two wheels placed sideways. Response values (fed into L298N) are calculated using [PID](https://en.wikipedia.org/wiki/PID_controller).
+The self-balancing robot relies on processing and redirecting information from **MPU6050** to the **L298N** motor driver, allowing the unit to hold balance on two wheels placed sideways. Response values (fed into **L298N**) are calculated using [PID](https://en.wikipedia.org/wiki/PID_controller).
 
 ## Chassis construction
-The chassis could be 3D printed, yet I have decided to design a solid one using wood and metal. The chassis must be balanced (even if not perfectly). Its center of gravity must be as low as possible and the wheels shouldn't be too far or too close to each other.
+The chassis could be 3D printed, but I have decided to design a solid one using wood and metal. The chassis must be balanced (even if not perfectly). Its center of gravity must be as low as possible and the wheels shouldn't be too far or too close to each other.
 
 I've built my chassis from 3 wooden planks and 4 pieces of threaded rod.
 
@@ -59,3 +59,5 @@ The logic board distinguishes between two states:
 2. The robot is falling: 
 >* Forward => Start the motors in forward direction.
 >* Backwards => Start the motors backwards.
+
+There is also a special state, implemented as a safety measure, which stops both wheels when the robot has fallen. 
